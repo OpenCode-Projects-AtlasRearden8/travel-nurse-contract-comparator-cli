@@ -1,0 +1,6 @@
+Problem: A travel nurse holds three recruiter offers: one pays $42/hr with $1,300 weekly housing, another pays $38/hr with $1,900 housing plus a $500 meal card, and a third quotes only a $2,450 blended weekly gross, making it hard to see which really pays more after guaranteed hours and overtime.
+Who: Travel nurses and allied health travelers comparing 8-13 week assignments from multiple staffing agencies.
+Today: They retype numbers into personal spreadsheets or phone notes and compare blended rates that mix taxable pay with non-taxable stipends, so details get lost and missing overtime or guaranteed-hours terms slip through.
+Alternatives: Vivian/NurseFly pay tools and Gypsy Nurse or Trusted Health pay calculators; each assumes a single offer with clean manual numbers, centers marketplace listings or one-off estimates, and does not parse recruiter texts or screenshots or export a side-by-side audit with missing-term flags.
+Why this wins: It reads recruiter text (and optionally OCRs screenshots), normalizes weekly gross, effective hourly, and contract total, flags missing terms, exports Markdown or JSON, and can draft recruiter questions through a local Ollama endpoint with no account or cloud required.
+VERDICT: BUILD

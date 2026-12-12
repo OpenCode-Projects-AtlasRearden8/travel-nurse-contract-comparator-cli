@@ -1,0 +1,7 @@
+Facility: Riverbend Medical Center
+Base rate: $42/hr
+Housing stipend: $1,300/week
+Meal stipend: $350/week
+Overtime rate: $63/hr
+Guaranteed hours: 36/week
+Contract length: 13 weeks

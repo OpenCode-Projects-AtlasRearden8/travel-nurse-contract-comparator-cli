@@ -1,0 +1,7 @@
+Agency: Summit Ridge Staffing
+Base rate: $38/hr
+Housing stipend: $1,900/week
+Meal stipend: $500/week
+Overtime: 1.5x
+Guaranteed hours: 40/week
+Contract length: 13 weeks
