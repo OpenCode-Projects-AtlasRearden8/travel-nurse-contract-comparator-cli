@@ -93,6 +93,18 @@ travelpay compare examples/offer_a.txt --draft-questions
 
 If the endpoint is down or the response cannot be read, the tool falls back to built-in questions and tells you on stderr. That fallback is deterministic and works fully offline.
 
+With Ollama installed, make sure the local server is running and pull a model before using the default endpoint:
+
+```bash
+ollama serve
+```
+
+```bash
+ollama pull llama3.2
+```
+
+Run those in separate terminals if your Ollama install starts the server in the foreground.
+
 ### Screenshots
 
 Screenshot OCR is optional because it needs the tesseract binary plus two Python packages:
@@ -141,6 +153,31 @@ Questions:
 ```
 
 Run `travelpay --version` for the installed version and `travelpay compare --help` for the full option list.
+
+### Example output
+
+The first sample command prints a table like this:
+
+```text
+| Offer | Base rate | Housing/wk | Meals/wk | Stipends/wk | Guaranteed hrs | OT rate | Weeks | Weekly gross | Effective hourly | Contract total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Riverbend Medical Center | $42.00 | $1,300.00 | $350.00 | $1,650.00 | 36 | $63.00 | 13 | $3,162.00 | $87.83 | $41,106.00 |
+| Summit Ridge Staffing | $38.00 | $1,900.00 | $500.00 | $2,400.00 | 40 | $57.00 | 13 | $3,920.00 | $98.00 | $50,960.00 |
+| Coastal Contract (recruiter text) | $45.00 | $1,400.00 | $350.00 | $1,750.00 | 36 | ? | 13 | $3,370.00 | $93.61 | $43,810.00 |
+```
+
+The full Markdown report also includes the missing-term list, flags, a ranking, comparison notes, and optional recruiter questions. A `?` means the term was not found in that offer.
+
+### Troubleshooting
+
+- **`No contract terms were recognized`**: add a label such as `Base rate: $45/hr` or paste the recruiter text instead of a messy screenshot.
+- **`Image OCR requires the optional OCR extras`**: install with `python3 -m pip install -e '.[ocr]'` and install the system tesseract binary.
+- **`LLM endpoint unavailable`**: start Ollama or point `--llm-url` at a running OpenAI-compatible endpoint. The built-in fallback questions are still printed.
+- **A cell shows `?`**: that term was missing from the source. The missing-term section lists every gap.
+- **Weekly gross is blank**: both stipends, the base rate, and guaranteed hours are required before the tool calculates a weekly total.
+- **The quoted gross differs from the calculated gross**: the tool leaves the recruiter's figure visible and asks you to confirm what bonuses or assumptions are included.
+
+Exit codes are `0` for a completed comparison and `2` for an input, parse, read, or write error.
 
 ## Input terms
 
@@ -194,7 +231,7 @@ python3 -m pytest
 Expected result with the current suite:
 
 ```text
-43 passed
+45 passed
 ```
 
 ## Privacy and safety
@@ -227,7 +264,8 @@ examples/         three sample offers
 - OCR quality depends on the screenshot and the local tesseract installation.
 - The tool compares scheduled pay only; it does not model taxes, benefits, travel reimbursements, health insurance, or housing costs.
 - Bonus, cancellation, and floating policies are surfaced as questions but not scored.
-- The tool is a comparison aid, not a recommendation engine.
+- The tool is a comparison aid, not a recommendation engine, job board, or application service.
+- It does not replace a recruiter, a contract review, or professional tax advice.
 
 ## License
 

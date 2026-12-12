@@ -14,7 +14,10 @@ from travelpay.sources import SourceError, expand_sources, read_source
 
 
 class CliError(Exception):
-    pass
+    """Raised for user-facing command input problems."""
+
+    def __init__(self, message: str = "The command could not be completed.") -> None:
+        super().__init__(message)
 
 
 def build_parser() -> argparse.ArgumentParser:

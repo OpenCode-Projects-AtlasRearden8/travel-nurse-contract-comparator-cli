@@ -11,6 +11,14 @@ A local-first Python CLI, `travelpay`, for comparing travel nurse contract offer
 - Optionally drafts plain-English recruiter questions through a configurable OpenAI-compatible endpoint (default Ollama) and falls back to built-in questions when the endpoint is unavailable.
 - Includes an offline pytest suite, sample offers, README, MIT LICENSE, and Asdale Dynamics, LLC credit.
 
+## Review pass
+
+- Fixed the automated-review stub finding by replacing three pass-only exception bodies with documented exception initializers. The source now has no `pass` or ellipsis-only bodies.
+- Added an OCR success-path test using mocked `pytesseract` and Pillow modules, so both the screenshot reader and its fallback error path are exercised offline.
+- Fixed the daily-stipend conversion note so it says "daily" instead of "dayly," and added a daily-stipend regression test.
+- Expanded the README with Ollama startup steps, a real sample table, troubleshooting guidance, exit codes, and clearer limits.
+- Re-ran the editable install, CLI exports, question fallback, and full pytest suite.
+
 ## How to run it
 
 ```bash
@@ -59,13 +67,14 @@ python3 -m pytest
 - CLI comparison of the three sample offers produced the expected table, missing-term flags, stated-gross reconciliation, and ranking.
 - Markdown and JSON exports were written and parsed successfully.
 - Question drafting was verified against an intentionally unreachable endpoint; it returned the built-in fallback questions and emitted a clear stderr note.
-- `python3 -m pytest -q` passed: **43 passed**.
+- The screenshot OCR path passed a mocked offline test, and the missing-OCR-dependency path remained covered.
+- `python3 -m pytest -q` passed: **45 passed**.
 - No network calls are made by the test suite.
 
 ## Known gaps
 
 - The parser handles common recruiter phrasing but not every possible format; unusual offers may need a small text edit before parsing.
-- OCR accuracy depends on screenshot quality and the local tesseract installation.
+- OCR accuracy depends on screenshot quality and the local tesseract installation. The automated OCR test uses mocked libraries so the suite stays offline; real screenshots still need tesseract installed.
 - Normalization covers scheduled pay only. It does not model taxes, benefits, travel reimbursements, health insurance, housing costs, or bonus eligibility.
 - Overtime is normalized separately but is not added to weekly gross because the tool does not assume overtime hours.
 - The optional question drafter depends on an OpenAI-compatible endpoint; the built-in fallback is useful but less tailored than a local model.

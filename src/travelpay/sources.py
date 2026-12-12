@@ -9,7 +9,10 @@ SUPPORTED_SUFFIXES = TEXT_SUFFIXES | IMAGE_SUFFIXES
 
 
 class SourceError(ValueError):
-    pass
+    """Raised when a source file or screenshot cannot be read."""
+
+    def __init__(self, message: str = "Could not read the source.") -> None:
+        super().__init__(message)
 
 
 def expand_sources(paths: list[str]) -> list[Path]:

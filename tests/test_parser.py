@@ -58,6 +58,18 @@ def test_converts_monthly_stipends_to_weekly():
     assert "Meal stipend converted from monthly to weekly." in contract.notes
 
 
+def test_converts_daily_stipends_to_weekly():
+    text = (
+        "Base: $40/hr\nHousing: $100/day\nMeals: $50/day\n"
+        "36 hours guaranteed\n13 weeks"
+    )
+    contract = parse_contract(text)
+    assert contract.housing_stipend == 700.0
+    assert contract.meal_stipend == 350.0
+    assert "Housing stipend converted from daily to weekly." in contract.notes
+    assert "Meal stipend converted from daily to weekly." in contract.notes
+
+
 def test_stipends_without_units_are_assumed_weekly():
     text = "Base: $40/hr\nHousing: $1,200\nMeals: $300\n36 hours guaranteed\n12 weeks"
     contract = parse_contract(text)

@@ -6,7 +6,10 @@ from travelpay.models import Contract
 
 
 class ParseError(ValueError):
-    pass
+    """Raised when contract text cannot be parsed into usable terms."""
+
+    def __init__(self, message: str = "Could not parse contract terms.") -> None:
+        super().__init__(message)
 
 
 _MONEY = r"([0-9][0-9,]*(?:\.[0-9]+)?)"
@@ -68,13 +71,14 @@ def _parse_stipend(text: str, keywords: str, label: str) -> tuple[float | None, 
     if normalized_unit is None:
         notes.append(f"{label} stipend had no unit; assumed weekly.")
     elif normalized_unit != "week":
-        notes.append(f"{label} stipend converted from {normalized_unit}ly to weekly.")
+        unit_label = {"month": "monthly", "day": "daily"}.get(normalized_unit, normalized_unit)
+        notes.append(f"{label} stipend converted from {unit_label} to weekly.")
     return round(amount * factor, 2), notes
 
 
 def _parse_base_rate(text: str) -> float | None:
     labeled = re.compile(
-        r"(?:base(?:\s+(?:rate|pay))?|hourly(?:\s+(?:rate|pay))?|"
+        r"\b(?:base(?:\s+(?:rate|pay))?|hourly(?:\s+(?:rate|pay))?|"
         r"taxable(?:\s+(?:rate|pay))?|regular\s+(?:rate|pay))"
         rf"[ \t]*(?:is|of|:|=|-)?[ \t]*\$?[ \t]*{_MONEY}"
         r"(?:[ \t]*(?:/|per[ \t]+)?(?:hr|hour)s?\b|[ \t]*an?[ \t]+hour\b)?",
